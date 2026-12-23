@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL NESR BOT | بوت النسر</title>
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Tahoma;
+}
+body {
+  margin: 0;
+  background: #05020d;
+  color: #fff;
+  padding-bottom: 95px;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #0d0718;
+  padding: 13px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #2e1a5e;
+}
+.logo {
+  font-weight: 900;
+  font-size: 18px;
+}
+.logo small {
+  display: block;
+  font-size: 11px;
+  color: #c4b5fd;
+  font-weight: 400;
+}
+.card {
+  margin: 14px;
+  background: #140b28;
+  border: 1px solid #3b2a6e;
+  border-radius: 22px;
+  padding: 22px;
+  text-align: center;
+}
+.circle {
+  width: 90px;
+  height: 90px;
+  border: 2px solid #a78bfa;
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+}
+h1 {
+  font-size: 22px;
+  margin: 12px 0 5px;
+}
+h2 {
+  font-size: 18px;
+}
+p {
+  color: #d3c8ff;
+  line-height: 1.9;
+  font-size: 14px;
+}
+.pill {
+  display: inline-block;
+  background: #251743;
+  border: 1px solid #5b3bb8;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin: 3px;
+}
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+}
+.grad {
+  background: linear-gradient(90deg, #a855f7, #22d3ee);
+  color: #fff;
+}
+.green {
+  background: #22c55e;
+  color: #fff;
+}
+.dark {
+  background: #1e1535;
+  color: #fff;
+  border: 1px solid #444;
+}
+.gold {
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  color: #fff;
+}
+.pink {
+  background: linear-gradient(90deg, #ec4899, #a855f7);
+  color: #fff;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  background: #080514;
+  color: #fff;
+  margin: 7px 0;
+  text-align: center;
+  font-size: 15px;
+}
+.cmd {
+  background: #191031;
+  border: 1px solid #2f2160;
+  border-radius: 16px;
+  padding: 14px;
+  margin: 11px;
+  text-align: right;
+}
+.cmd b {
+  font-size: 15px;
+}
+.cmd span {
+  color: #b7aadd;
+  font-size: 13px;
+  line-height: 1.7;
+  display: block;
+  margin: 6px 0;
+}
+.cmd code {
+  background: #000;
+  color: #7CFFB2;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.copy {
+  background: #7c3aed;
+  color: #fff;
+  border: 0;
+  padding: 6px 11px;
+  border-radius: 8px;
+  float: left;
+  cursor: pointer;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0d0718;
+  display: flex;
+  border-top: 1px solid #333;
+  padding: 7px;
+  z-index: 20;
+}
+nav button {
+  flex: 1;
+  background: none;
+  border: 0;
+  color: #999;
+  font-size: 13px;
+  cursor: pointer;
+}
+nav button.on {
+  color: #fff;
+  background: #201340;
+  border-radius: 12px;
+}
+.page {
+  display: none;
+}
+.page.on {
+  display: block;
+}
+.hide {
+  display: none;
+}
+.cat {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #1d1435;
+  margin: 3px;
+  font-size: 13px;
+  cursor: pointer;
+  border: 1px solid #333;
+}
+.cat.on {
+  background: #7c3aed;
+  color: #fff;
+}
+.progress {
+  height: 9px;
+  background: #2a1a50;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #a855f7, #22d3ee);
+  width: 14%;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.box {
+  background: #0b0618;
+  border: 1px solid #2e1a5e;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: right;
+}
+.box b {
+  font-size: 14px;
+}
+.box span {
+  color: #aaa;
+  font-size: 12px;
+  display: block;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.faq {
+  background: #0b0618;
+  border: 1px solid #2e1a5e;
+  border-radius: 14px;
+  padding: 13px;
+  margin: 8px 0;
+  text-align: right;
+}
+.faq b {
+  font-size: 14px;
+}
+.faq span {
+  color: #aaa;
+  font-size: 13px;
+  display: block;
+  margin-top: 5px;
+  line-height: 1.7;
+}
+.stat {
+  background: #1a1030;
+  border: 1px solid #3b2a6e;
+  border-radius: 14px;
+  padding: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    EL NESR BOT 🦅
+    <small>بوت النسر - منصة التنصيب الشاملة</small>
+  </div>
+  <div>⚡ PRO MAX</div>
+</header>
+
+<!-- ================= الصفحة الرئيسية ================= -->
+<div id="home" class="page on">
+
+  <!-- كارت الترحيب -->
+  <div class="card">
+    <div class="circle">🦅</div>
+    <h1>بوت النسر</h1>
+    <h1>👑 أهلاً بيك في عالم النسر بوت</h1>
+    <p>
+      أقوى منصة بوتات واتساب في مصر والوطن العربي.
+      هنا تقدر تنصّب بوت واتساب خاص بيك في أقل من دقيقة.
+      باسمك وشخصيتك وحقوقك، مجاناً وبالكامل وبأعلى سرعة وثبات ⚡
+    </p>
+    <p>
+      مش محتاج خبرة برمجة، ولا سيرفر، ولا تدفع جنيه واحد.
+      كل اللي عليك تكتب رقمك وتختار اسم بوتك وسيب الباقي علينا.
+      البوت هيشتغل في جروباتك، هيديرها، هيلعب مع أعضائك،
+      هيرد عليهم بالذكاء الاصطناعي، وهيحمي جروبك من أي تخريب.
+    </p>
+
+    <div class="grid">
+      <div class="stat">
+        <b style="font-size:22px">+18,500</b><br>
+        <span>بوت تم تنصيبه</span>
+      </div>
+      <div class="stat">
+        <b style="font-size:22px">+117</b><br>
+        <span>أمر برمجي</span>
+      </div>
+      <div class="stat">
+        <b style="font-size:22px">+2.1M</b><br>
+        <span>رسالة يومياً</span>
+      </div>
+      <div class="stat">
+        <b style="font-size:22px">99.9%</b><br>
+        <span>استقرار السيرفر</span>
+      </div>
+      <div class="stat">
+        <b style="font-size:22px">+5,200</b><br>
+        <span>مشترك في القناة</span>
+      </div>
+      <div class="stat">
+        <b style="font-size:22px">24/7</b><br>
+        <span>دعم فني شغال</span>
+      </div>
+    </div>
+
+    <br>
+    <span class="pill">⚡ ربط فوري بالكود</span>
+    <span class="pill">🛡️ حماية وأمان كامل</span>
+    <span class="pill">👥 +110 أمر برمجي</span>
+    <span class="pill">🎮 +50 لعبة</span>
+    <span class="pill">🤖 ذكاء اصطناعي</span>
+
+    <button class="btn grad" onclick="go('install')">🚀 ابدأ التنصيب الآن - مجاناً</button>
+    <button class="btn dark" onclick="go('cmds')">📖 شوف كل الأوامر الأول</button>
+    <button class="btn pink" onclick="go('manage')">⚙️ عندك بوت؟ ادخل لوحة الإدارة</button>
+  </div>
+
+  <!-- ليه تختار النسر -->
+  <div class="card">
+    <h1>🔥 ليه 18 ألف واحد اختاروا النسر؟</h1>
+    <div class="grid">
+      <div class="box">
+        <b>⚡ سرعة فائقة - بيرد في ثانية</b>
+        <span>سيرفرات قوية، البوت بيرد في أقل من ثانية حتى لو الجروب فيه 1000 عضو.</span>
+      </div>
+      <div class="box">
+        <b>🛡️ حماية كاملة</b>
+        <span>حماية من الروابط، السبام، التخريب، المنشن الوهمي، والشتايم.</span>
+      </div>
+      <div class="box">
+        <b>🎮 ألعاب كتير</b>
+        <span>اكتر من 50 لعبة: اكس أو، تخمين، صراحة، زواج، كرسي اعتراف، لو خيروك.</span>
+      </div>
+      <div class="box">
+        <b>🤖 ذكاء اصطناعي حقيقي</b>
+        <span>اسأل البوت أي سؤال، وولد صور، وترجم أي لغة، ولخص أي رسالة.</span>
+      </div>
+      <div class="box">
+        <b>👑 تحكم كامل</b>
+        <span>غير اسم البوت وشخصيته وجنسه ورسالة الترحيب في أي وقت.</span>
+      </div>
+      <div class="box">
+        <b>💯 مجاني 100%</b>
+        <span>من غير اشتراك ولا حدود ولا رسوم خفية.</span>
+      </div>
+      <div class="box">
+        <b>📢 تحديثات أسبوعية</b>
+        <span>كل أسبوع بنضيف أوامر وألعاب جديدة.</span>
+      </div>
+      <div class="box">
+        <b>👨‍💻 دعم فني سريع</b>
+        <span>لو واجهتك مشكلة كلمنا في القناة وهنرد في أقل من ساعة.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- أشهر الألعاب -->
+  <div class="card">
+    <h1>🎮 أشهر الألعاب في النسر</h1>
+    <p style="text-align:right">
+      🔥 <b>اكس أو:</b> العب ضد البوت أو ضد صاحبك<br>
+      🎯 <b>تخمين اللاعب:</b> البوت يديك تلميحات وانت تخمن<br>
+      💍 <b>الزواج:</b> نسبة التوافق بين أي اتنين<br>
+      😈 <b>صراحة:</b> أسئلة جريئة بتولع الجروب<br>
+      🧩 <b>بازل:</b> رتب الأرقام بأسرع وقت<br>
+      🌍 <b>تخمين الأعلام:</b> خمن الدولة من علمها
+    </p>
+    <button class="btn gold" onclick="go('cmds')">🎮 شوف كل الـ 117 أمر</button>
+  </div>
+
+  <!-- ازاي تنصب -->
+  <div class="card">
+    <h1>🛠️ ازاي تنصب بوتك؟ 3 خطوات بس</h1>
+    <p style="text-align:right">
+      <b>1. اكتب رقمك:</b> الرقم اللي هيشتغل عليه البوت<br>
+      <b>2. اختار اسم وشخصية:</b> اسم البوت وشخصيته وجنسه<br>
+      <b>3. خد الكود السري:</b> كود زي EL-XXXX هتدخل بيه لوحة الإدارة
+    </p>
+    <button class="btn grad" onclick="go('install')">🚀 يلا نبدأ التنصيب</button>
+  </div>
+
+  <!-- قناة الواتساب -->
+  <div class="card" style="border-color:#14532d">
+    <div class="circle" style="border-color:#22c55e">📢</div>
+    <h1>📢 تحب تنضم لقناة النسر الرسمية؟</h1>
+    <p>
+      في القناة بينزل كل التحديثات الجديدة، الأوامر الحصرية، وأخبار السيرفرات أول بأول.
+      فيها اكتر من 5200 مشترك.
+    </p>
+    <input value="https://whatsapp.com/channel/0029VbEeuF0JUM2SqErcCA3J" readonly>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEeuF0JUM2SqErcCA3J" target="_blank">📲 الدخول لقناة الواتساب الرسمية</a>
+    <button class="btn dark" onclick="go('install')">أو ابدأ تنصيب بوت النسر ⚡</button>
+  </div>
+
+  <!-- أسئلة شائعة -->
+  <div class="card">
+    <h1>❓ أسئلة شائعة</h1>
+    <div class="faq">
+      <b>هل البوت مجاني فعلا؟</b>
+      <span>اه مجاني 100%، من غير أي اشتراك.</span>
+    </div>
+    <div class="faq">
+      <b>هل بيشتغل على رقمي الشخصي؟</b>
+      <span>ينفع، بس يفضل رقم تاني عشان الحظر.</span>
+    </div>
+    <div class="faq">
+      <b>بيشتغل في الجروبات ولا الخاص؟</b>
+      <span>في الاتنين، جروبات وخاص.</span>
+    </div>
+    <div class="faq">
+      <b>لو نسيت الكود اعمل ايه؟</b>
+      <span>هتنصب بوت جديد، عشان كده خده سكرين شوت.</span>
+    </div>
+    <div class="faq">
+      <b>اقدر اغير اسم البوت؟</b>
+      <span>اه من لوحة الإدارة في أي وقت.</span>
+    </div>
+    <div class="faq">
+      <b>البوت بيقف ولا شغال؟</b>
+      <span>شغال 24 ساعة، استقرار 99.9%.</span>
+    </div>
+    <div class="faq">
+      <b>هل البوت آمن؟</b>
+      <span>اه، مش بنشوف رسايلك الخاصة.</span>
+    </div>
+  </div>
+
+  <!-- آراء الناس -->
+  <div class="card">
+    <h1>⭐ آراء الناس - 4.9 من 5</h1>
+    <p>
+      “احسن بوت جربته، سريع ومش بيقف” - أحمد<br><br>
+      “الألعاب تحفة، الجروب كله بقى متفاعل” - مريم<br><br>
+      “التنصيب خد دقيقة واحدة بس” - يوسف<br><br>
+      “الحماية قوية جدا” - عمر
+    </p>
+    <button class="btn gold" onclick="go('install')">🚀 جرب بنفسك دلوقتي - مجاناً</button>
+  </div>
+
+  <!-- محتاج مساعدة -->
+  <div class="card">
+    <h1>📞 محتاج مساعدة؟</h1>
+    <p>لو واجهتك أي مشكلة، ادخل قناتنا وكلمنا.</p>
+    <a class="btn green" href="https://whatsapp.com/channel/0029VbEeuF0JUM2SqErcCA3J" target="_blank">📲 كلم الدعم في القناة</a>
+  </div>
+
+</div>
+
+<!-- ================= صفحة الأوامر ================= -->
+<div id="cmds" class="page">
+  <div class="card">
+    <h1>⚡ دليل أوامر النسر بوت الشامل</h1>
+    <p>
+      كل الأوامر والألعاب والحماية مشروحة بالتفصيل.
+      اضغط على أي أمر لنسخ استخدامه.
+    </p>
+    <span class="pill">117 أمر</span>
+    <span class="pill">9 أقسام</span>
+    <span class="pill">تحديث أسبوعي</span>
+    <br><br>
+    <input id="s" placeholder="🔍 ابحث عن أي أمر... مثال: تخمين، طرد، لعبة" oninput="filter()">
+  </div>
+
+  <div style="text-align:center">
+    <span class="cat on" onclick="setCat('الكل',this)">الكل</span>
+    <span class="cat" onclick="setCat('ألعاب',this)">🎮 ألعاب</span>
+    <span class="cat" onclick="setCat('إدارة',this)">🛡️ إدارة</span>
+    <span class="cat" onclick="setCat('ذكاء',this)">🤖 ذكاء</span>
+    <span class="cat" onclick="setCat('أدوات',this)">🔧 أدوات</span>
+    <span class="cat" onclick="setCat('ترفيه',this)">🎉 ترفيه</span>
+    <span class="cat" onclick="setCat('حماية',this)">🔒 حماية</span>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<!-- ================= صفحة التنصيب - 7 خطوات ================= -->
+<div id="install" class="page">
+  <div class="card">
+    <div class="progress"><div id="bar"></div></div>
+    <p>الخطوة <span id="stepN">1</span> من 7 | <span id="perc">14%</span></p>
+
+    <!-- خطوة 1 -->
+    <div id="st1">
+      <h1>📱 الخطوة 1: اكتب رقم الواتساب</h1>
+      <p>
+        اكتب الرقم المصري عادي، مثال: 01012345678<br>
+        ⚠️ استخدم رقم غير رقمك الشخصي عشان الحظر.
+      </p>
+      <input id="num" placeholder="01012345678">
+      <button class="btn grad" onclick="next(2)">التالي: اسم البوت ➡️</button>
+      <p id="err" style="color:#ff6b6b"></p>
+    </div>
+
+    <!-- خطوة 2 -->
+    <div id="st2" class="hide">
+      <h1>🦅 الخطوة 2: اختار اسم البوت</h1>
+      <p>الاسم ده اللي الناس هتنادي بيه البوت.</p>
+      <input id="bname" placeholder="مثال: النسر">
+      <button class="btn grad" onclick="next(3)">التالي: الشخصية ➡️</button>
+    </div>
+
+    <!-- خطوة 3 -->
+    <div id="st3" class="hide">
+      <h1>🎭 الخطوة 3: شخصية البوت</h1>
+      <select>
+        <option>محترم ومهذب</option>
+        <option>مضحك ومشاكس</option>
+        <option>جدي وحازم</option>
+        <option>رومانسي</option>
+        <option>شرير 😈</option>
+      </select>
+      <button class="btn grad" onclick="next(4)">التالي: الجنس ➡️</button>
+    </div>
+
+    <!-- خطوة 4 -->
+    <div id="st4" class="hide">
+      <h1>👦 الخطوة 4: جنس البوت</h1>
+      <select>
+        <option>ولد 👦</option>
+        <option>بنت 👧</option>
+      </select>
+      <button class="btn grad" onclick="next(5)">التالي: الإعدادات ➡️</button>
+    </div>
+
+    <!-- خطوة 5 -->
+    <div id="st5" class="hide">
+      <h1>⚙️ الخطوة 5: إعدادات الجروبات</h1>
+      <select>
+        <option>تفعيل كل الحماية + الألعاب + الإدارة</option>
+        <option>تفعيل الألعاب فقط</option>
+        <option>تفعيل الإدارة فقط</option>
+      </select>
+      <button class="btn grad" onclick="next(6)">التالي: التأكيد ➡️</button>
+    </div>
+
+    <!-- خطوة 6 -->
+    <div id="st6" class="hide">
+      <h1>🔑 الخطوة 6: تأكيد البيانات</h1>
+      <p>راجع بياناتك قبل الإنشاء.</p>
+      <div style="background:#0b0618;border:1px solid #333;border-radius:12px;padding:12px;text-align:right;font-size:13px;color:#ccc">
+        الرقم: <span id="revNum"></span><br>
+        الاسم: <span id="revName"></span><br>
+        السيرفر: النسر - سريع ⚡
+      </div>
+      <button class="btn grad" onclick="next(7)">✅ إنشاء البوت</button>
+    </div>
+
+    <!-- خطوة 7 -->
+    <div id="st7" class="hide">
+      <h1>🎉 الخطوة 7: مبروك! بوتك اتعمل</h1>
+      <p>اسم البوت: <b id="showName"></b></p>
+      <p>الكود السري:</p>
+      <h2 id="code" style="color:#7CFFB2">EL-XXXX</h2>
+      <p style="font-size:12px">⚠️ خده سكرين شوت، لو ضاع مش هتعرف تدخل الإدارة.</p>
+      <button class="btn green" onclick="go('manage')">دخول لوحة الإدارة ⚙️</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= صفحة الإدارة ================= -->
+<div id="manage" class="page">
+  <div class="card">
+    <h1>⚙️ إدارة وتعديل بوتك</h1>
+    <p>ادخل الكود السري اللي خدته بعد التنصيب.</p>
+    <input id="mycode" placeholder="الكود السري مثال: EL-XXXX">
+    <button class="btn grad" onclick="document.getElementById('panel').classList.remove('hide')">🔍 البحث عن البوت</button>
+    <div id="panel" class="hide" style="text-align:right;margin-top:15px">
+      <p>✅ تم العثور على بوتك</p>
+      <label>اسم البوت:</label>
+      <input value="النسر">
+      <label>لقب المناداة:</label>
+      <input value="النسر">
+      <label>شخصية البوت:</label>
+      <select>
+        <option>محترم ومهذب</option>
+        <option>مضحك ومشاكس</option>
+        <option>جدي وحازم</option>
+      </select>
+      <label>جنس البوت:</label>
+      <select>
+        <option>ولد</option>
+        <option>بنت</option>
+      </select>
+      <label>رسالة الترحيب:</label>
+      <textarea>أهلاً بيك في الجروب نورتنا ✨</textarea>
+      <button class="btn grad">💾 حفظ التعديلات</button>
+      <button class="btn dark" onclick="alert('تم إيقاف البوت')">⏸️ إيقاف البوت</button>
+      <button class="btn green" onclick="alert('تم تشغيل البوت')">▶️ تشغيل البوت</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 حالة السيرفر</h2>
+    <p>
+      🟢 السيرفر شغال - السرعة: ممتازة<br>
+      البوتات النشطة: 1,240 بوت<br>
+      الرسائل اليوم: 2.1 مليون
+    </p>
+  </div>
+</div>
+
+<!-- ================= شريط التنقل ================= -->
+<nav>
+  <button onclick="go('home')" id="n-home" class="on">🏠<br>الآن</button>
+  <button onclick="go('cmds')" id="n-cmds">📖<br>الأوامر</button>
+  <button onclick="go('install')" id="n-install">🚀<br>التنصيب</button>
+  <button onclick="go('manage')" id="n-manage">⚙️<br>إدارة</button>
+</nav>
+
+<script>
+let cat = 'الكل';
+
+const cmds = [
+  ["لعبة كتابة الكلمات", "لعبة جماعية فيها اللاعبين يصنفوا الكلمات. البوت يوزع الأدوار ويحسب النقاط.", "كتابة", "ألعاب"],
+  ["لعبة بازل الأرقام", "رتب الأرقام والأشكال بأسرع وقت.", "بازل", "ألعاب"],
+  ["لعبة اكس أو ضد البوت", "العب اكس أو ضد البوت مباشرة.", "XO", "ألعاب"],
+  ["لعبة اكس أو شخصين", "تحدي اكس أو بين عضوين.", "XO @منشن", "ألعاب"],
+  ["لعبة كورة التخمين", "خمن لاعب كورة من تلميحات البوت.", "تخمين", "ألعاب"],
+  ["لعبة احزر الشخصية", "البوت يوصف شخصية مشهورة وعليك تخمينها.", "احزر", "ألعاب"],
+  ["لعبة رتب الحروف", "البوت يبعت كلمة متلخبطة وعليك ترتيبها.", "رتب", "ألعاب"],
+  ["لعبة تخمين الأعلام", "خمن اسم الدولة من علمها.", "علم", "ألعاب"],
+  ["لعبة تخمين الأنمي", "خمن شخصية الأنمي من وصفها.", "انمي", "ألعاب"],
+  ["لعبة اسرع واحد", "مين هيجاوب اسرع؟ البوت يبعت سؤال والاسرع يكسب.", "اسرع", "ألعاب"],
+  ["لعبة فزورة", "البوت يبعت فزورة وعليك تحلها.", "فزورة", "ألعاب"],
+  ["لعبة كلمة السر", "خمن كلمة السر من تلميحات البوت.", "كلمة السر", "ألعاب"],
+  ["لعبة رياضيات", "حل مسألة رياضيات بسرعة.", "رياضيات", "ألعاب"],
+  ["لعبة عواصم", "خمن عاصمة الدولة.", "عاصمة", "ألعاب"],
+  ["لعبة حيوانات", "خمن الحيوان من وصفه.", "حيوان", "ألعاب"],
+  ["لعبة صراحة", "أسئلة صراحة جريئة وممتعة.", "صراحة", "ترفيه"],
+  ["لعبة زواج", "اعرف نسبة التوافق بين عضوين.", "زواج @منشن", "ترفيه"],
+  ["لعبة كرسي الاعتراف", "أسئلة اعتراف للتفاعل.", "اعتراف", "ترفيه"],
+  ["لعبة لو خيروك", "لعبة لو خيروك بين اختيارين.", "خيروك", "ترفيه"],
+  ["لعبة تحدي الذكاء", "أسئلة ذكاء وسرعة بديهة.", "ذكاء", "ترفيه"],
+  ["لعبة حظك اليوم", "اعرف حظك اليوم وبرجك.", "حظك", "ترفيه"],
+  ["لعبة نكتة", "البوت يبعت نكتة عشوائية.", "نكتة", "ترفيه"],
+  ["لعبة توقع", "توقع مين هيكسب الماتش الجاي.", "توقع", "ترفيه"],
+  ["لعبة تحدي", "تحدي بين عضوين.", "تحدي @منشن", "ترفيه"],
+  ["قفل الجروب", "قفل الجروب للجميع ماعدا المشرفين.", "قفل الجروب", "إدارة"],
+  ["فتح الجروب", "فتح الجروب للجميع بعد القفل.", "فتح الجروب", "إدارة"],
+  ["قفل الجروب وقتاً", "قفل الجروب تلقائياً في ساعة محددة.", "قفل 23:00", "إدارة"],
+  ["فتح الجروب وقتاً", "فتح الجروب تلقائياً في ساعة محددة.", "فتح 07:30", "إدارة"],
+  ["طرد عضو", "طرد عضو من الجروب.", "طرد @منشن", "إدارة"],
+  ["تحذير عضو", "تحذير عضو، وبعد 3 تحذيرات يتم طرده.", "تحذير @منشن", "إدارة"],
+  ["إلغاء تحذير", "إلغاء تحذير عضو.", "الغاء تحذير @منشن", "إدارة"],
+  ["منشن جماعي", "منشن لكل الأعضاء.", "منشن", "إدارة"],
+  ["منشن مخفي", "منشن بدون اظهار القائمة.", "منشن مخفي", "إدارة"],
+  ["حذف رسالة", "حذف رسالة معينة.", "حذف", "إدارة"],
+  ["حذف رسائل كتيرة", "حذف آخر 10 رسائل.", "حذف 10", "إدارة"],
+  ["معلومات الجروب", "عرض اسم الجروب وعدد الأعضاء.", "معلومات", "إدارة"],
+  ["تغيير اسم الجروب", "تغيير اسم الجروب من البوت.", "اسم جديد", "إدارة"],
+  ["تفعيل الترحيب", "تفعيل رسالة ترحيب تلقائية.", "تفعيل الترحيب", "إدارة"],
+  ["إلغاء الترحيب", "إلغاء رسالة الترحيب.", "الغاء الترحيب", "إدارة"],
+  ["قبول طلبات الانضمام", "قبول الطلبات تلقائياً.", "قبول", "إدارة"],
+  ["عرض المشرفين", "عرض كل مشرفين الجروب.", "المشرفين", "إدارة"],
+  ["ترقية مشرف", "ترقية عضو لمشرف.", "ترقية @منشن", "إدارة"],
+  ["إزالة مشرف", "إزالة عضو من الإشراف.", "ازالة @منشن", "إدارة"],
+  ["الذكاء الاصطناعي", "اسأل الذكاء الاصطناعي أي سؤال.", "اسأل + سؤالك", "ذكاء"],
+  ["توليد صورة", "ولد صورة من وصفك.", "صورة + وصف", "ذكاء"],
+  ["بحث صورة", "ابحث عن أي صورة من الويب.", "بحث صورة", "ذكاء"],
+  ["ترجمة الرسائل", "ترجم أي رسالة لـ 10 لغات.", "ترجمة + نص", "ذكاء"],
+  ["تلخيص رسالة", "لخص أي رسالة طويلة.", "لخص", "ذكاء"],
+  ["شرح درس", "اشرح أي درس بطريقة مبسطة.", "اشرح + الموضوع", "ذكاء"],
+  ["كتابة قصة", "خلي البوت يكتبلك قصة.", "قصة + موضوع", "ذكاء"],
+  ["تحويل صورة لاستيكر", "حول أي صورة لاستيكر.", "استيكر", "أدوات"],
+  ["تحويل فيديو لاستيكر", "حول فيديو قصير لاستيكر متحرك.", "استيكر فيديو", "أدوات"],
+  ["تحميل من اليوتيوب", "تحميل فيديو او صوت من يوتيوب.", "تحميل + رابط", "أدوات"],
+  ["تحميل من التيك توك", "تحميل فيديو تيك توك بدون علامة مائية.", "تحميل تيك توك", "أدوات"],
+  ["تحميل من انستجرام", "تحميل ريلز وصور انستجرام.", "تحميل انستا", "أدوات"],
+  ["تحميل من فيسبوك", "تحميل فيديو فيسبوك.", "تحميل فيس", "أدوات"],
+  ["تحويل النص لصوت", "حول أي نص لرسالة صوتية.", "صوت + نص", "أدوات"],
+  ["تحويل الصوت لنص", "حول أي رسالة صوتية لنص.", "تفريغ", "أدوات"],
+  ["تحويل العملات", "حول أي مبلغ من عملة لعملة.", "تحويل 100 دولار", "أدوات"],
+  ["معرفة الطقس", "اعرف طقس أي مدينة.", "طقس القاهرة", "أدوات"],
+  ["وضع الشبح", "إخفاء البوت تماماً داخل الجروب.", "وضع الشبح", "حماية"],
+  ["إلغاء وضع الشبح", "إظهار البوت مرة أخرى.", "الغاء الشبح", "حماية"],
+  ["حماية الجروب", "حماية متكاملة ضد الروابط والتخريب.", "حماية", "حماية"],
+  ["حماية من السبام", "منع الرسائل المتكررة والسبام.", "حماية سبام", "حماية"],
+  ["حماية من الروابط", "منع أي حد يبعت روابط.", "حماية روابط", "حماية"],
+  ["حماية من الشتايم", "حذف أي رسالة فيها شتيمة.", "حماية شتايم", "حماية"],
+  ["قفل الوسائط", "منع الصور والفيديوهات.", "قفل وسائط", "حماية"],
+  ["فتح الوسائط", "السماح بالصور والفيديوهات تاني.", "فتح وسائط", "حماية"],
+  ["حظر عضو من البوت", "منع عضو من استخدام البوت.", "حظر @منشن", "حماية"],
+  ["إلغاء حظر", "إلغاء حظر عضو من البوت.", "الغاء حظر @منشن", "حماية"],
+];
+
+function render() {
+  let a = cmds.filter(c => (cat === 'الكل' || c[3] === cat));
+  let v = document.getElementById('s').value;
+  if (v) a = a.filter(c => c[0].includes(v) || c[1].includes(v));
+  document.getElementById('list').innerHTML = a.map(c =>
+    `<div class="cmd">
+      <button class="copy" onclick="navigator.clipboard.writeText('${c[2]}');alert('تم النسخ ✅')">نسخ</button>
+      <b>${c[0]}</b>
+      <span>${c[1]}</span>
+      <code>الاستخدام: ${c[2]}</code>
+    </div>`
+  ).join('');
+}
+render();
+
+function filter() {
+  render();
+}
+
+function setCat(c, el) {
+  cat = c;
+  document.querySelectorAll('.cat').forEach(x => x.classList.remove('on'));
+  el.classList.add('on');
+  render();
+}
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById('n-' + id).classList.add('on');
+  window.scrollTo(0, 0);
+}
+
+function next(n) {
+  if (n === 2) {
+    let v = document.getElementById('num').value;
+    if (v.length < 11) {
+      document.getElementById('err').innerText = '⚠️ اكتب رقم واتساب صحيح مثال 01012345678';
+      return;
+    }
+    document.getElementById('revNum').innerText = v;
+    document.getElementById('revName').innerText = document.getElementById('bname').value || 'النسر';
+  }
+  for (let i = 1; i <= 7; i++) {
+    document.getElementById('st' + i).classList.add('hide');
+  }
+  document.getElementById('st' + n).classList.remove('hide');
+  document.getElementById('stepN').innerText = n;
+  document.getElementById('perc').innerText = Math.round(n / 7 * 100) + '%';
+  document.getElementById('bar').style.width = Math.round(n / 7 * 100) + '%';
+  if (n === 7) {
+    let name = document.getElementById('bname').value || 'النسر';
+    document.getElementById('showName').innerText = name;
+    document.getElementById('code').innerText = 'EL-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  }
+}
+</script>
+</body>
+</html>
